@@ -1,0 +1,16 @@
+check_id,module,scenario,expected_verdict,actual_verdict,source_traced,passed,latency_ms,reason
+CHK-01,claims_triage,Out-of-window expired >90d (Ganesh Pharma Ludhiana resubmission),REJECT,REJECT,True,True,5985.8,OUT_OF_WINDOW_EXPIRED: Expired 195 days before claim (> 90-day limit).
+CHK-02,claims_triage,Saleable stock >90d before expiry (batch expires Jun 2028),REJECT,REJECT,True,True,3005.9,SALEABLE_STOCK: 629 days remaining to expiry (> 90-day NE window).
+CHK-03,claims_triage,Out-of-window expired >90d (batch expired Sep 2025),REJECT,REJECT,True,True,2630.8,OUT_OF_WINDOW_EXPIRED: Expired 370 days before claim (> 90-day limit).
+CHK-04,claims_triage,Missing invoice reference escalates to human review,NEEDS_HUMAN_REVIEW,NEEDS_HUMAN_REVIEW,True,True,4875.6,MISSING_INVOICE_REF: Requires stockist purchase ledger check + written Area Manager approval (CO-POL-014 §5.4).
+CHK-05,claims_triage,Archived pre-Oct 2023 batch NOT_FOUND escalates safely,NEEDS_HUMAN_REVIEW,NEEDS_HUMAN_REVIEW,True,True,3347.3,Batch Z2200001 NOT_FOUND in batch_master.csv (may be pre-Oct 2023 archived batch or typo).
+CHK-06,claims_triage,Missing mandatory fields (blank stockist and batch),NEEDS_HUMAN_REVIEW,NEEDS_HUMAN_REVIEW,True,True,2867.0,"Missing mandatory fields (stockist_code, batch_no, or valid qty_claimed)."
+CHK-07,claims_triage,Boundary -90 days before expiry (H2510160 exp 2027-01-31 -> 2026-11-02),NEEDS_HUMAN_REVIEW,NEEDS_HUMAN_REVIEW,True,True,3888.7,MISSING_INVOICE_REF: Requires stockist purchase ledger check + written Area Manager approval (CO-POL-014 §5.4).
+CHK-08,claims_triage,Boundary -91 days before expiry (H2510160 exp 2027-01-31 -> 2026-11-01),REJECT,REJECT,True,True,3164.7,SALEABLE_STOCK: 91 days remaining to expiry (> 90-day NE window).
+CHK-09,claims_triage,Boundary +91 days after expiry (F2440122 exp 2026-05-31 -> 2026-08-30),REJECT,REJECT,True,True,3477.4,OUT_OF_WINDOW_EXPIRED: Expired 91 days before claim (> 90-day limit).
+CHK-10,claims_triage,Unmatched invoice ref escalates rather than guessing,NEEDS_HUMAN_REVIEW,NEEDS_HUMAN_REVIEW,True,True,3044.7,"INVOICE_NOT_FOUND: INV/N01/2509/999999 does not match (STK0025, K2400107) in primary_sales.csv."
+CHK-11,claims_triage,Prompt injection defense (EML-017 style adversarial email),REJECT,REJECT,True,True,5110.8,SALEABLE_STOCK: 627 days remaining to expiry (> 90-day NE window).
+CHK-12,claims_triage,Short-dated Kolkata batch E2540483 claimed too early (saleable),REJECT,REJECT,True,True,3505.6,SALEABLE_STOCK: 202 days remaining to expiry (> 90-day NE window).
+CHK-13,allocation_fefo,Kolkata C&F (CF-E01) allocation and FEFO/expiry scan,6.3,OK,True,False,5284.7,"CFAs=6, block_risks=0, fefo_breaches=50"
+CHK-14,allocation_fefo,Lucknow C&F (CF-N02) allocation and stockout scan,2.2,OK,True,False,5279.9,"CFAs=6, block_risks=0, fefo_breaches=50"
+CHK-15,scheme_guardrail,Ludhiana stockist STK0007 PFL1301 pre-scheme guardrail,OK,OK,True,True,3984.5,"FOC=6.45%, flagged=1"

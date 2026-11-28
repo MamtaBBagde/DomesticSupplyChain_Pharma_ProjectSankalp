@@ -1,0 +1,14 @@
+# 1. Block secret API keys & environment files
+.env
+.env.*
+!.env.example
+
+# 2. Block the entire virtual environment folder
+.venv/
+venv/
+
+# 3. Block Python & OS cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
