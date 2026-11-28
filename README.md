@@ -1,3 +1,46 @@
+> **General Medicines — Project Sankalp** is a production-grade, **LangGraph agentic pilot** for the Pharma Domestic Supply Chain team. It automates claims triage, allocation rebalancing, FEFO expiry risk monitoring, and pre-scheme stockist guardrails — all as routed to named human owners.
+
+## 📐 Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                     Project Sankalp                         │
+│                                                             │
+│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐  │
+│  │  FastAPI     │    │  LangGraph   │    │  Next.js     │  │
+│  │  app.py      │◄──►│  agent/      │    │  Control     │  │
+│  │  POST /ask   │    │  graph.py    │    │  Tower UI    │  │
+│  └──────────────┘    └──────┬───────┘    └──────────────┘  │
+│                             │                               │
+│              ┌──────────────▼──────────────┐               │
+│              │   SankalpState (TypedDict)   │               │
+│              │   route_module() dispatcher  │               │
+│              └──────┬───────────────────────┘               │
+│        ┌────────────┼──────────────┬──────────────┐        │
+│        ▼            ▼              ▼               ▼        │
+│   extract_email  claims_rule  allocation_fefo  scheme_      │
+│   _node          _node        _node           guardrail_    │
+│                                               node          │
+│        └────────────┴──────────────┴──────────────┘        │
+│                             │                               │
+│                       explain_node ──► END                  │
+│                                                             │
+│  data/  7 CSVs (loaded once via @lru_cache, never in LLM)  │
+│  config.py  All policy constants with doc & page citations  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Three Agent Modules
+
+| Module | Description | Owner |
+|--------|-------------|-------|
+| **Module 1 — Claims Triage & Audit** | Parses claim emails (untrusted input), validates against CO-POL-014 v4.2 rules (FOC cap, NE window, invoice match), drafts Neha-ready audit notes | Neha Bansal, Commercial Finance |
+| **Module 2 — Allocation Rebalancer & FEFO / Expiry Risk** | Monitors 36 SKUs for FOC % breaches, expiry claim INR leakage, stockist cover vs. norm; surfaces SKU & Channel Margin Leakage Matrix | Kavita Rao, Vaishali Kapoor, Subhajit Banerjee |
+| **Module 3 — Pre-Scheme Stockist Guardrail** | Checks stockist stock cover vs. 2.5-month norm before any scheme push; flags Do-Not-Push list | Arjun Sethi, NSM & RSMs |
+
+
+----------------------------------------------------------------------------
+
 # Project Sankalp
 
 Project Sankalp is a read-only domestic supply-chain control tower. The executive UI is in `project-sankalp-ui/` (Next.js App Router). Deterministic business rules and the LangGraph workflow remain in `agent/`; source CSVs remain in `data/`.
