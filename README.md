@@ -1,3 +1,12 @@
+From the project root, run:
+
+```powershell
+Set-Location .\project-sankalp-ui
+npm run dev -- --port 3001
+```
+
+Then open **http://localhost:3001/**.
+
 > **General Medicines — Project Sankalp** is a production-grade, **LangGraph agentic pilot** for the Pharma Domestic Supply Chain team. It automates claims triage, allocation rebalancing, FEFO expiry risk monitoring, and pre-scheme stockist guardrails — all as routed to named human owners.
 
 ## 📐 Architecture Overview
