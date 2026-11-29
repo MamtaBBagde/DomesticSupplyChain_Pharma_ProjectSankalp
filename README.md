@@ -43,7 +43,7 @@
 
 # Project Sankalp
 
-Project Sankalp is a read-only domestic supply-chain control tower. The executive UI is in `project-sankalp-ui/` (Next.js App Router). Deterministic business rules and the LangGraph workflow remain in `agent/`; source CSVs remain in `data/`.
+Project Sankalp is a domestic supply-chain control tower. The executive UI is in `project-sankalp-ui/` (Next.js App Router). Deterministic business rules and the LangGraph workflow remain in `agent/`; source CSVs remain in `data/`.
 
 ## Run the Vercel UI locally
 
